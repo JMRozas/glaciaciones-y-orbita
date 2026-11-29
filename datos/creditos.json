@@ -1,0 +1,107 @@
+[
+ {
+  "nombre": "PaleoMIST 1.0, casquetes 0-80 ka (malla de 1°)",
+  "pagina": "https://doi.org/10.1594/PANGAEA.905800",
+  "licencia": "CC-BY 4.0",
+  "cita": "Gowan et al. 2021, Nat. Commun. 12, 1199, doi:10.1038/s41467-021-21469-w",
+  "id": "paleomist"
+ },
+ {
+  "nombre": "GLAC-1D, penúltima deglaciación 140-122 ka (PMIP4)",
+  "pagina": "https://pmip4.lsce.ipsl.fr/doku.php/data:ice_glac_1d",
+  "licencia": "sin licencia indicada; citar los artículos de la página PMIP4",
+  "cita": "Menviel et al. 2019, Geosci. Model Dev. 12, 3649 (protocolo PMIP4); Tarasov et al. 2012; Abe-Ouchi et al. 2013",
+  "id": "glac1d_140"
+ },
+ {
+  "nombre": "Casquete alpino: simulación PISM de 120 ka a hoy (2 km, forzada con EPICA)",
+  "pagina": "https://doi.org/10.5281/zenodo.1423176",
+  "licencia": "CC-BY 4.0",
+  "cita": "Seguinot et al. 2018, The Cryosphere 12, 3265, doi:10.5194/tc-12-3265-2018",
+  "id": "alpes"
+ },
+ {
+  "nombre": "Máscaras de océano, tierra y hielo cada 1 ka de 800 ka a hoy (0,5°)",
+  "pagina": "https://osf.io/8n43x/",
+  "licencia": "CC-BY 4.0",
+  "cita": "Krapp et al. 2021, Sci. Data 8, 228, doi:10.1038/s41597-021-01009-3; hielo de ICE-6G_C (0-122 ka) y de Ganopolski y Calov 2011, Clim. Past 7, 1415 (123-799 ka)",
+  "id": "krapp"
+ },
+ {
+  "nombre": "Contornos de los casquetes del hemisferio norte por estadios (mejor estimación)",
+  "pagina": "https://osf.io/7jen3/",
+  "licencia": "sin licencia indicada en OSF; citar el artículo",
+  "cita": "Batchelor et al. 2019, Nat. Commun. 10, 3713, doi:10.1038/s41467-019-11601-2",
+  "id": "batchelor"
+ },
+ {
+  "nombre": "Antártida de 800 ka a 136 ka cada 2 ka (simulación PISM a 16 km, serie A)",
+  "pagina": "https://archive.sigma2.no/dataset/2A066E45-BFA5-4DEA-9C13-288C72F5EB6E",
+  "licencia": "CC-BY 4.0",
+  "cita": "Chandler et al. 2025, «Antarctic Ice Sheet tipping in the last 800 kyr warns of future ice loss», Commun. Earth Environ.; datos en NIRD, doi:10.11582/2025.00061",
+  "id": "antartida"
+ },
+ {
+  "nombre": "Glaciares de montaña de 142 ka a hoy cada 500 años (17 zonas; simulación IGM a 500 m)",
+  "pagina": "https://archive.sigma2.no/dataset/evolution-of-mountain-glaciers-since-the-last-interglacial",
+  "licencia": "CC-BY 4.0",
+  "cita": "Barndon et al. 2026, «Mountain glacier evolution since the last interglacial», ESSD (en revisión), doi:10.5194/essd-2026-404; datos en NIRD, doi:10.11582/2026.juu0pnt4",
+  "id": "barndon"
+ },
+ {
+  "nombre": "GLACIMONTIS: extensión máxima de los glaciares de montaña (57-14 ka), según la geología",
+  "pagina": "https://doi.org/10.5281/zenodo.15600659",
+  "licencia": "CC-BY 4.0",
+  "cita": "Lima et al. 2026, «Mountain glacier extents at the Last Glacial Maximum», Sci. Data 13, 629, doi:10.1038/s41597-026-06841-z",
+  "id": "glacimontis"
+ },
+ {
+  "nombre": "Relieve actual ETOPO1 (mundo a 0,25° y zonas de montaña a 1')",
+  "pagina": "https://www.ncei.noaa.gov/products/etopo-global-relief-model",
+  "licencia": "dominio público (NOAA)",
+  "cita": "Amante y Eakins 2009, ETOPO1 1 Arc-Minute Global Relief Model, NOAA NGDC, doi:10.7289/V5C8276M",
+  "id": "relieve"
+ },
+ {
+  "nombre": "La2004, elementos orbitales (paso 1 ka)",
+  "pagina": "https://ssp.imcce.fr/insola/earth/online/earth/earth.html",
+  "licencia": "sin licencia explícita; citar el artículo",
+  "cita": "Laskar et al. 2004, A&A 428, 261, doi:10.1051/0004-6361:20041335",
+  "id": "la2004"
+ },
+ {
+  "nombre": "Nivel del mar global, pila de Spratt y Lisiecki (2016)",
+  "pagina": "https://www.ncei.noaa.gov/access/paleo-search/study/19982",
+  "licencia": "NOAA NCEI (CC0 según data.gov); citar el artículo",
+  "cita": "Spratt y Lisiecki 2016, Clim. Past 12, 1079, doi:10.5194/cp-12-1079-2016",
+  "id": "spratt2016"
+ },
+ {
+  "nombre": "EPICA Dome C, δD y ΔT (EDC3)",
+  "pagina": "https://doi.pangaea.de/10.1594/PANGAEA.683655",
+  "licencia": "CC-BY 3.0",
+  "cita": "Jouzel et al. 2007, Science 317, 793, doi:10.1126/science.1141038",
+  "id": "edc_dT"
+ },
+ {
+  "nombre": "CO₂ antártico compuesto 800 ka",
+  "pagina": "https://www.ncei.noaa.gov/access/paleo-search/study/17975",
+  "licencia": "NOAA NCEI (CC0 según data.gov); citar el artículo",
+  "cita": "Bereiter et al. 2015, GRL 42, 542, doi:10.1002/2014GL061957",
+  "id": "co2"
+ },
+ {
+  "nombre": "NGRIP δ18O cada 50 años, GICC05modelext (0-122 ka)",
+  "pagina": "https://www.iceandclimate.nbi.ku.dk/data/",
+  "licencia": "sin licencia explícita; «please cite the relevant articles»",
+  "cita": "Rasmussen et al. 2014, QSR 106, 14; Seierstad et al. 2014, QSR 106, 29",
+  "id": "ngrip"
+ },
+ {
+  "id": "srtm15",
+  "nombre": "Relieve de las zonas de montaña: SRTM15+ (por el ERDDAP de NOAA CoastWatch)",
+  "pagina": "https://topex.ucsd.edu/WWW_html/srtm15_plus.html",
+  "licencia": "uso educativo y no comercial; citar el artículo",
+  "cita": "Tozer et al. 2019, Earth Space Sci. 6, 1847, doi:10.1029/2019EA000658"
+ }
+]

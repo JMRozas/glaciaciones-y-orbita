@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glaciaciones y órbita</title>
+<meta name="description" content="Animación interactiva de los casquetes de hielo, los glaciares de montaña y la órbita de la Tierra en los últimos 800.000 años, con datos de paleoclima.">
+<link rel="stylesheet" href="estilo.css?v=20261129b">
+</head>
+<body>
+<header class="cabecera">
+  <div class="titulos">
+    <h1 id="edad">Cargando…</h1>
+    <p class="subtitulo">Glaciaciones y órbita: casquetes, glaciares y paleoclima de los últimos 800.000 años</p>
+  </div>
+  <nav class="vistas" aria-label="Vista">
+    <button data-vista="clasica" class="activa">Polos y Europa</button>
+    <button data-vista="mundo">Mapamundi</button>
+    <button data-vista="zonas">Zonas</button>
+  </nav>
+</header>
+
+<section class="mandos" aria-label="Controles de tiempo">
+  <button id="play" class="play" title="Reproducir o parar (barra espaciadora)" aria-label="Reproducir">▶</button>
+  <div class="barra">
+    <input id="tiempo" type="range" min="0" max="1" step="1" value="0" aria-label="Edad">
+    <div class="marcas" id="marcas"></div>
+  </div>
+  <label class="velocidad">Velocidad
+    <select id="velocidad">
+      <option value="1">1 ka/s</option>
+      <option value="2">2 ka/s</option>
+      <option value="4" selected>4 ka/s</option>
+      <option value="8">8 ka/s</option>
+      <option value="16">16 ka/s</option>
+      <option value="40">40 ka/s</option>
+    </select>
+  </label>
+  <div class="capas">
+    <label title="Casquetes reconstruidos y glaciares simulados (blanco opaco)"><input type="checkbox" id="capa-sim" checked> Hielo simulado o reconstruido</label>
+    <label title="Extensión según las morrenas y otras huellas (blanco translúcido)"><input type="checkbox" id="capa-geo" checked> Geología</label>
+  </div>
+</section>
+
+<section id="selector" class="selector" hidden>
+  <div class="selector-cab">
+    <h2>Elige hasta tres zonas</h2>
+    <p>Pulsa en el mapa o marca las casillas; después, «Ver las zonas elegidas». <span id="contador"></span></p>
+    <button id="ampliar" class="boton-sec" title="Mapa a pantalla completa">⤢ Ampliar mapa</button>
+    <button id="ver-zonas" class="boton-pri">Ver las zonas elegidas →</button>
+  </div>
+  <div class="selector-cuerpo">
+    <div class="mapa-sel" id="mapa-sel-caja">
+      <canvas id="mapa-sel"></canvas>
+      <div class="sel-pista" id="sel-pista" hidden></div>
+      <div class="botones-ampliado" id="botones-ampliado" hidden>
+        <button id="ver-zonas-amp" class="boton-pri">Ver las zonas elegidas →</button>
+        <button id="cerrar-ampliado" class="boton-sec">Cerrar</button>
+      </div>
+    </div>
+    <div class="tabla-caja">
+      <table class="tabla-zonas">
+        <thead><tr><th></th><th>Zona</th><th title="Edad más antigua con casquetes en el mapa">Casquetes desde</th><th title="Glaciares de montaña simulados: desde cuándo">Simulación desde</th><th title="Extensión según las morrenas y otras huellas">Geología</th><th>Tipo de datos</th></tr></thead>
+        <tbody id="tabla-zonas"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="barra-zonas" id="barra-zonas" hidden>
+  <span id="zonas-actuales"></span>
+  <button id="cambiar-zonas" class="boton-sec">⟵ Cambiar zonas en el mapamundi</button>
+</div>
+
+<main class="principal">
+  <div class="mapas" id="mapas"></div>
+  <aside class="lateral">
+    <h3>Órbita vista desde el norte <span class="nota" id="exag"></span></h3>
+    <canvas id="orbita" class="orbita"></canvas>
+    <div class="eje-fila">
+      <canvas id="eje" class="eje"></canvas>
+      <p class="nota">Órbita: el Sol y las estaciones del hemisferio norte; el perihelio gira respecto a ellas (precesión).<br>
+      Eje: posición en el solsticio de junio, con el Sol a la izquierda. Línea roja: círculo polar.</p>
+    </div>
+    <table class="datos" id="datos"></table>
+  </aside>
+</main>
+<p class="fuente" id="fuente"></p>
+<p class="geo" id="geo"></p>
+
+<section class="series">
+  <div class="escala" aria-label="Escala de tiempo de las curvas">Curvas:
+    <button data-escala="auto" class="activa">Automática</button>
+    <button data-escala="800">800 ka</button>
+    <button data-escala="150">150 ka</button>
+    <button data-escala="30">30 ka</button>
+  </div>
+  <canvas id="series"></canvas>
+</section>
+
+<details class="creditos" id="creditos">
+  <summary>Cómo se ha hecho, fuentes y licencias</summary>
+  <div class="creditos-cuerpo">
+    <h3>Qué se ve</h3>
+    <p><b>Blanco opaco</b>: hielo reconstruido (casquetes) o simulado (glaciares de montaña). Da la evolución en el tiempo y el espesor, pero
+    el ritmo de los glaciares de montaña de Barndon et al. sigue a la temperatura de la Antártida (EPICA), y donde el clima local fue distinto
+    la cronología puede fallar.</p>
+    <p><b>Blanco translúcido</b>: extensión según la geología (morrenas y otras huellas). Es lo más fiable para saber hasta dónde llegó el hielo
+    en el máximo del último ciclo, pero no es una foto de cada momento: GLACIMONTIS da el máximo de cada glaciar en algún momento entre 57 y 14 ka,
+    y los contornos de Batchelor et al. valen para una ventana de miles de años.</p>
+    <p><b>Gris</b>: sin datos para esa edad. <b>Lila</b>: Antártida simulada con PISM (poco fiable). <b>Tono más cálido</b> en el hielo: mapa aproximado
+    (extensión de un modelo y relieve de un análogo). El hielo marino no se dibuja.</p>
+    <h3>Diferencias con la versión completa</h3>
+    <p>Esta página se genera con el programa en Python del proyecto (<code>casquetes_orbita_exportar_web.py</code>), con los mismos datos y las mismas
+    máscaras de los glaciares de montaña. Para que pese poco: los hemisferios y Europa se dibujan con el relieve actual de ETOPO1 y los casquetes de la
+    malla mundial de 0,5°; la altura del hielo va en pasos de 20 m; hay un fotograma cada 0,5 ka hasta 142 ka y cada 2 ka antes. No se incluyen las zonas
+    de montaña con muy poco hielo (África oriental, Sierra Nevada de Granada, Altái y Siberia oriental), aunque su hielo sí aparece en el mapamundi.</p>
+    <h3>Fuentes</h3>
+    <ul id="lista-fuentes"></ul>
+    <p class="nota" id="generado"></p>
+  </div>
+</details>
+
+<div class="cargando" id="cargando">Cargando datos…</div>
+<script src="app.js?v=20261129b"></script>
+</body>
+</html>
